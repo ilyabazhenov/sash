@@ -6,6 +6,19 @@
     <description>Sash.app's updates</description>
     <language>en</language>
     <item>
+      <title>Sash 1.21</title>
+      <pubDate>Fri, 01 Jan 2027 20:46:38 +0000</pubDate>
+      <sparkle:version>141</sparkle:version>
+      <sparkle:shortVersionString>1.21</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+      <description xml:lang="en">&lt;ul&gt;&lt;li&gt;&lt;b&gt;Connect from one Mac to another.&lt;/b&gt; Choose Connect to Mac… in Sash's menu on the Mac, pick the other Mac and type the code from its screen once. Its desktop, or just one of its windows, opens on this Mac, with your keyboard and mouse, its sound and a shared clipboard. This Mac needs 1.21; the other one can stay on 1.19.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Switch between your Macs without disconnecting.&lt;/b&gt; On Android, iPhone and iPad, hold the Desktop tile, or tap it while the Desktop is on screen, and choose another paired Mac. Each Mac keeps its window and text size.&lt;/li&gt;&lt;li&gt;&lt;b&gt;A large Return key on the stream screen.&lt;/b&gt; It sits in the trackpad's lower corner, so you can answer a coding agent without opening the keyboard. Held sideways, it moves to the side rail or the top bar.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Connecting through a relay fails less often.&lt;/b&gt; When a relay link stays silent, Sash opens another beside it instead of giving up.&lt;/li&gt;&lt;li&gt;&lt;b&gt;A new icon, and an About tab in Sash's settings on the Mac.&lt;/b&gt; The tab has updates, the log and a list of everything Sash sends to the internet. The log no longer holds the titles of windows and menu items.&lt;/li&gt;&lt;/ul&gt;</description>
+      <description xml:lang="ru">&lt;ul&gt;&lt;li&gt;&lt;b&gt;С одного Mac на другой.&lt;/b&gt; В меню Sash на Mac выберите «Подключиться к Mac…», затем другой Mac и один раз введите код с его экрана. Его рабочий стол или одно окно откроется на этом Mac, с вашей клавиатурой и мышью, его звуком и общим буфером обмена. На этом Mac нужна версия 1.21, на другом хватит 1.19.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Переключение между своими Mac без отключения.&lt;/b&gt; На Android, iPhone и iPad удерживайте плитку «Рабочий стол» или нажмите её, когда рабочий стол уже на экране, и выберите другой сопряжённый Mac. Каждый Mac помнит своё окно и размер текста.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Крупная клавиша Return на экране трансляции.&lt;/b&gt; Она в нижнем углу трекпада: агенту можно ответить, не открывая клавиатуру. Если держать телефон боком, она переходит на боковую или верхнюю панель.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Подключение через relay реже срывается.&lt;/b&gt; Если relay молчит, Sash открывает рядом ещё одно соединение, а не сдаётся.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Новая иконка и вкладка «О программе» в настройках Sash на Mac.&lt;/b&gt; Там обновления, журнал и список всего, что Sash отправляет в интернет. Названия окон и пунктов меню в журнал больше не попадают.&lt;/li&gt;&lt;/ul&gt;</description>
+      <sparkle:fullReleaseNotesLink xml:lang="en">https://usesash.app/releases/#v1.21</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink xml:lang="ru">https://usesash.app/ru/releases/#v1.21</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/ilyabazhenov/sash/releases/download/v1.21/Sash-1.21.dmg" length="4868398" type="application/octet-stream" sparkle:edSignature="lVkts8s1GjzoAsT1iXxtllV3GHaWfEsuDkbL63SzxyQWFcKqaqwCFQLYzaOLL0SSiANYtms6dAL/qDvyBAwkDQ==" />
+    </item>
+    <item>
       <title>Sash 1.19</title>
       <pubDate>Sat, 07 Nov 2026 19:23:33 +0000</pubDate>
       <sparkle:version>126</sparkle:version>
