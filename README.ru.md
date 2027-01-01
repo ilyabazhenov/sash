@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ilyabazhenov/sash/releases/latest"><img src="https://img.shields.io/github/v/release/ilyabazhenov/sash?label=release&color=3A7BFF" alt="Последняя версия"></a>
+  <a href="https://github.com/ilyabazhenov/sash/releases/latest"><img src="https://img.shields.io/github/v/release/ilyabazhenov/sash?label=release&color=F5A30F" alt="Последняя версия"></a>
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+">
   <img src="https://img.shields.io/badge/macOS-14%2B%20%C2%B7%20Apple%20silicon-1C1F26?logo=apple&logoColor=white" alt="macOS 14+, Apple silicon">
   <img src="https://img.shields.io/badge/price-free-28C840" alt="Бесплатно">
@@ -20,7 +20,7 @@
 
 ---
 
-**Sash** показывает окна Mac и весь его рабочий стол на телефоне, складном или планшете с Android. Управляйте касаниями, клавиатурой, мышью или стилусом: дома по Wi‑Fi, вне дома через свой VPN. Без аккаунта и без облака: телефон говорит с Mac напрямую, по зашифрованному каналу.
+**Sash** показывает окна Mac и весь его рабочий стол на телефоне, складном или планшете с Android. Управляйте касаниями, клавиатурой, мышью или стилусом: дома по Wi‑Fi, вне дома через relay Sash или свой VPN. Без аккаунта: сеанс зашифрован между телефоном и Mac, и relay не может его прочитать.
 
 ## Возможности
 
@@ -34,14 +34,14 @@
 | 🍎 **Меню Mac** | Строка меню текущего приложения с подменю и сочетаниями клавиш прямо на телефоне. |
 | ⚡ **Плавное видео** | HEVC до 120 к/с с аппаратным декодированием; качество, разрешение и частоту кадров можно менять с телефона. |
 | 🔒 **Приватность** | Сопряжение по QR-коду или 12-значному коду, TLS 1.3 с закреплёнными ключами, ключ устройства в Android Keystore, блокировка отпечатком или лицом. |
-| 🌍 **Вне дома** | Через Tailscale или любой VPN либо проброшенный порт; приложение пробует все адреса Mac сразу. |
+| 🌍 **Вне дома** | Через relay Sash, без VPN и настройки роутера, либо через Tailscale, любой другой VPN или проброшенный порт. Приложение пробует все пути к Mac сразу. |
 
 ## Как начать
 
 1. **На Mac:** скачайте `Sash-<версия>.dmg` из [Releases](https://github.com/ilyabazhenov/sash/releases/latest), перетащите Sash в «Программы», откройте и разрешите запись экрана и универсальный доступ.
 2. **На Android:** скачайте `Sash-<версия>.apk` и установите (разрешите установку из браузера или файлового менеджера, когда спросят).
 3. Подключитесь к той же Wi‑Fi, откройте Sash, нажмите на свой Mac и отсканируйте его QR-код или введите 12-значный код.
-4. **Вне дома:** включите удалённый доступ в Sash на Mac, затем Tailscale (или другой VPN) на обоих устройствах либо проброс порта на роутере.
+4. **Вне дома:** включите в Sash на Mac «Удалённый доступ» и «Подключаться через relay Sash», затем один раз откройте Mac с телефона дома. VPN не нужен; Tailscale, другой VPN или проброс порта на роутере тоже подойдут.
 
 > **Обновления:** добавьте `https://github.com/ilyabazhenov/sash` в [Obtainium](https://github.com/ImranR98/Obtainium), и новые версии будут ставиться поверх старых сами.
 

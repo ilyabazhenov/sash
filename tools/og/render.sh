@@ -8,3 +8,6 @@ render() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-devi
 render og-image.html 1200,630 ../../site/og.png
 render og-image.html#en 1200,630 ../../site/og-en.png
 render apple-touch-icon.html 180,180 ../../site/apple-touch-icon.png
+# The READMEs' banners are the same pictures.
+cp ../../site/og.png ../../.github/banner-ru.png
+cp ../../site/og-en.png ../../.github/banner-en.png

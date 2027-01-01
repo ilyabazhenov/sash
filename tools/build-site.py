@@ -24,8 +24,11 @@ from pathlib import Path
 
 ORIGIN = "https://usesash.app"
 PAGES = {"en": "/", "ru": "/ru/"}
-# Pages about one use of Sash: each source in site/ and where its two languages go
-GUIDES = {"claude-code/index.html": {"en": "/claude-code/", "ru": "/ru/claude-code/"}}
+# The other pages, about one use of Sash or its privacy: each source in site/ and where its two languages go
+GUIDES = {
+    "claude-code/index.html": {"en": "/claude-code/", "ru": "/ru/claude-code/"},
+    "privacy/index.html": {"en": "/privacy/", "ru": "/ru/privacy/"},   # the apps link here: keep the address
+}
 LANGS = {"ru": "Русский", "en": "English"}
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
@@ -190,7 +193,7 @@ def structured_data(page, lang):
 
 
 def guide_data(page, lang, pages):
-    """A guide's own structured data: the page, its place under the main page and its questions."""
+    """A guide's own structured data: the page, its place under the main page and its questions, if it has any."""
     url = ORIGIN + pages[lang]
     name = text_of(re.search(r"<h1\b[^>]*>(.*?)</h1>", page, re.S).group(1))
     description = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', page).group(1))
@@ -216,15 +219,11 @@ def guide_data(page, lang, pages):
                     {"@type": "ListItem", "position": 2, "name": name, "item": url},
                 ],
             },
-            {
-                "@type": "FAQPage",
-                "@id": url + "#faq",
-                "url": url,
-                "inLanguage": lang,
-                "mainEntity": faq_of(page),
-            },
         ],
     }
+    if 'id="faq"' in page:
+        data["@graph"].append({"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": lang,
+                               "mainEntity": faq_of(page)})
     script = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
     return page.replace("</head>", f'<script type="application/ld+json">\n{script}\n</script>\n</head>', 1)
 

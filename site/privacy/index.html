@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The English page is built from this one by tools/build-site.py, as the main page is: data-en holds each value
+     for the English page, and the main page's styles go in place of the marker below. Links start at the site's
+     root: the page sits at /privacy/ and /ru/privacy/. -->
+<title data-en="Privacy: what Sash sends to the internet">Приватность: что Sash отправляет в интернет</title>
+<meta name="description" content="Какие адреса использует Sash на Mac, Android и iPhone, что туда уходит и что остаётся на ваших устройствах. Без аккаунта, аналитики и рекламы в приложениях." data-en="Every address Sash uses on Mac, Android and iPhone, what goes there and what stays on your devices. No account, no analytics and no ads in the apps.">
+<link rel="canonical" href="https://usesash.app/ru/privacy/" data-en="https://usesash.app/privacy/">
+<link rel="alternate" hreflang="ru" href="https://usesash.app/ru/privacy/">
+<link rel="alternate" hreflang="en" href="https://usesash.app/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://usesash.app/privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#15181D">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sash">
+<meta property="og:url" content="https://usesash.app/ru/privacy/" data-en="https://usesash.app/privacy/">
+<meta property="og:title" content="Приватность Sash" data-en="Sash and your privacy">
+<meta property="og:description" content="Что Sash отправляет в интернет, куда и зачем." data-en="What Sash sends to the internet, where and why.">
+<meta property="og:image" content="https://usesash.app/og.png" data-en="https://usesash.app/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sash: окна вашего Mac на Android" data-en="Sash: your Mac’s windows on Android">
+<meta property="og:locale" content="ru_RU" data-en="en_US">
+<meta property="og:locale:alternate" content="en_US" data-en="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/golos-text-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin data-only="ru">
+<link rel="preload" href="/fonts/golos-text-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- styles of index.html -->
+<style>
+/* This page's own parts, on top of the main page's styles. */
+.top .wrap > span { display: contents; }
+.pv-hero { display: grid; gap: 22px; align-content: start; padding-block: clamp(40px, 8vh, 96px); }
+.pv-hero h1 { font-size: clamp(2.3rem, .6rem + 4.6vw, 4.75rem); }
+.pv-hero .lede { max-width: 40em; }
+.pv-date { color: var(--muted); font-size: .9375rem; }
+.pv .head { margin-bottom: clamp(24px, 4vh, 40px); }
+.pv a:not(.btn):not(.brand) { text-underline-offset: 3px; }
+.pv code { font: 500 .9em/1.4 var(--f-mono); color: var(--ink); overflow-wrap: anywhere; }
+.pv-net { list-style: none; margin: 0; padding: 0; }
+.pv-net > li { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 16px 56px; padding: 32px 0; border-top: var(--bar) solid var(--line); }
+.pv-net > li:last-child { border-bottom: var(--bar) solid var(--line); }
+.pv-net h3 { font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.25; letter-spacing: -.01em; }
+.pv-net dl { margin: 0; display: grid; gap: 12px; }
+.pv-net dl div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; }
+.pv-net dt { color: var(--muted); }
+.pv-net dd { margin: 0; max-width: 42em; }
+.pv-keep { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gut); }
+.pv-keep li { display: grid; gap: 10px; align-content: start; }
+.pv-keep h3 { font-size: 1.125rem; }
+.pv-keep p { color: var(--muted); }
+@media (max-width: 860px) {
+  .pv-net > li, .pv-keep { grid-template-columns: minmax(0, 1fr); }
+  .pv-net dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+</style>
+</head>
+<body class="pv">
+
+<header class="top">
+  <div class="wrap">
+    <span class="ru"><a class="brand" href="/ru/" aria-label="Sash: на главную">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="brand-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3339"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="brand-tile-h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="83"><stop offset="0" stop-color="#FFC95A"/><stop offset="1" stop-color="#E88F14"/></linearGradient></defs><rect width="100" height="100" fill="url(#brand-tile)"/><path d="M50 22.11L76.5 43.78V78.35H23.5V43.78Z" fill="none" stroke="url(#brand-tile-h)" stroke-width="10.6" stroke-linejoin="round"/><circle cx="50" cy="58.76" r="9.68" fill="#FFC04A"/></svg>
+      Sash
+    </a></span><span class="en"><a class="brand" href="/" aria-label="Sash home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="brand-tile-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3339"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="brand-tile-en-h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="83"><stop offset="0" stop-color="#FFC95A"/><stop offset="1" stop-color="#E88F14"/></linearGradient></defs><rect width="100" height="100" fill="url(#brand-tile-en)"/><path d="M50 22.11L76.5 43.78V78.35H23.5V43.78Z" fill="none" stroke="url(#brand-tile-en-h)" stroke-width="10.6" stroke-linejoin="round"/><circle cx="50" cy="58.76" r="9.68" fill="#FFC04A"/></svg>
+      Sash
+    </a></span>
+    <nav class="sections" aria-label="Разделы / Sections">
+      <a href="#net"><span class="ru">Что уходит</span><span class="en">What is sent</span></a>
+      <a href="#stays"><span class="ru">Что остаётся</span><span class="en">What stays</span></a>
+      <a href="#site"><span class="ru">Сайт</span><span class="en">This site</span></a>
+    </nav>
+    <div class="top-end">
+      <div class="seg lang-seg" role="group" aria-label="Language / Язык">
+        <button type="button" id="lang-ru" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="ru"><a class="btn primary" href="/ru/#start">Скачать</a></span><span class="en"><a class="btn primary" href="/#start">Download</a></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="wrap pv-hero rail-b" aria-labelledby="h1">
+    <p class="eyebrow"><span class="ru">Приватность</span><span class="en">Privacy</span></p>
+    <h1 id="h1"><span class="ru">Что Sash отправляет в интернет</span><span class="en">What Sash sends to the internet</span></h1>
+    <p class="lede"><span class="ru">Разработчик Sash не получает ваши окна, нажатия, файлы и речь. В приложениях нет аккаунта, аналитики и рекламы. Ниже все адреса, с которыми они соединяются, и что туда уходит.</span><span class="en">The developer of Sash doesn’t receive your windows, input, files or speech. The apps have no account, no analytics and no ads. Below is every address they connect to and what goes there.</span></p>
+    <p class="pv-date"><span class="ru">Для Sash на Mac, Android, iPhone и iPad. Обновлено 1 января 2027 года.</span><span class="en">For Sash on Mac, Android, iPhone and iPad. Updated January 1, 2027.</span></p>
+  </section>
+
+  <section class="scene" id="net" aria-labelledby="net-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="net-h"><span class="ru">Что уходит и куда</span><span class="en">What goes where</span></h2>
+      </div>
+      <ul class="pv-net">
+        <li>
+          <h3><span class="ru">Окна, звук, нажатия, буфер обмена и файлы</span><span class="en">Windows, sound, input, clipboard and files</span></h3>
+          <dl>
+            <div><dt><span class="ru">Куда</span><span class="en">Where</span></dt><dd><span class="ru">Только между вашим Mac и вашими телефонами и планшетами</span><span class="en">Only between your Mac and your own phones and tablets</span></dd></div>
+            <div><dt><span class="ru">Что</span><span class="en">What</span></dt><dd><span class="ru">Всё, что вы видите и делаете в Sash. Сопряжённые устройства соединяются с Mac напрямую: по Wi‑Fi, через ваш VPN или открытый вами порт. Данные зашифрованы по TLS 1.3, и стороны узнают друг друга по ключам из сопряжения. Если выключить на Mac «Требовать сопряжение», к нему сможет подключиться любое устройство в вашей сети.</span><span class="en">Everything you see and do in Sash. Paired devices connect to the Mac directly: over Wi‑Fi, your VPN or a port you opened. The data is encrypted with TLS 1.3, and the two sides know each other by the keys from pairing. If you turn off Require pairing on the Mac, any device on your network can connect to it.</span></dd></div>
+            <div><dt><span class="ru">Когда</span><span class="en">When</span></dt><dd><span class="ru">Пока устройство подключено к Mac</span><span class="en">While a device is connected to the Mac</span></dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3><span class="ru">Связь вне дома через relay</span><span class="en">Reaching the Mac through a relay</span></h3>
+          <dl>
+            <div><dt><span class="ru">Куда</span><span class="en">Where</span></dt><dd><span class="ru">Серверы relay Sash</span><span class="en">Sash relay servers</span></dd></div>
+            <div><dt><span class="ru">Что</span><span class="en">What</span></dt><dd><span class="ru">Тот же зашифрованный сеанс. Прочитать или изменить его relay не может: ключей у него нет. Пока соединение открыто, он видит IP-адреса Mac и телефона, постоянные идентификаторы Mac и устройства и объём трафика. На диск ничего из этого не пишется, в журнале только общие счётчики.</span><span class="en">The same encrypted session. A relay can’t read or change it: it has no keys. While the connection is open, it sees the IP addresses of the Mac and the phone, lasting identifiers of the Mac and the device, and how much passes. None of that is written to disk; the log holds totals only.</span></dd></div>
+            <div><dt><span class="ru">Когда</span><span class="en">When</span></dt><dd><span class="ru">Только если на Mac включены «Удалённый доступ» и «Подключаться через relay Sash». Тогда Mac держит связь с relay постоянно, а телефон обращается к нему, когда до Mac нет другого пути</span><span class="en">Only if Remote access and Connect through Sash relays are on in Sash on the Mac. The Mac then keeps a link to the relay all the time, and the phone turns to it when there is no other way to the Mac</span></dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3><span class="ru">Обновления Sash для Mac</span><span class="en">Updates of Sash for Mac</span></h3>
+          <dl>
+            <div><dt><span class="ru">Куда</span><span class="en">Where</span></dt><dd><span class="ru"><code>usesash.app</code> и <code>github.com</code></span><span class="en"><code>usesash.app</code> and <code>github.com</code></span></dd></div>
+            <div><dt><span class="ru">Что</span><span class="en">What</span></dt><dd><span class="ru">Запрос списка версий и скачивание новой. Вместе с запросом видны IP-адрес, версия Sash и язык системы. Других сведений о Mac Sash не отправляет.</span><span class="en">A request for the list of versions and the download of a new one. The request shows your IP address, Sash’s version and the system’s language. Sash sends nothing else about the Mac.</span></dd></div>
+            <div><dt><span class="ru">Когда</span><span class="en">When</span></dt><dd><span class="ru">Раз в несколько часов. Выключается в настройках Sash на Mac</span><span class="en">Every few hours. You can turn it off in Sash’s settings on the Mac</span></dd></div>
+          </dl>
+        </li>
+        <li>
+          <h3><span class="ru">Голосовой ввод</span><span class="en">Voice input</span></h3>
+          <dl>
+            <div><dt><span class="ru">Куда</span><span class="en">Where</span></dt><dd><span class="ru">Сервис распознавания речи вашего телефона</span><span class="en">Your phone’s speech recognition service</span></dd></div>
+            <div><dt><span class="ru">Что</span><span class="en">What</span></dt><dd><span class="ru">Речь, пока включён микрофон. На Android её распознаёт системный сервис, обычно Google, и он может отправлять звук на свои серверы. На iPhone и iPad речь обычно распознаётся на устройстве, а если это не удалось, например для языка нет модели, то на серверах Apple. На Mac уходит только готовый текст.</span><span class="en">Your speech while the microphone is on. On Android the system’s service recognizes it, usually Google’s, and it may send the sound to its servers. On iPhone and iPad it’s usually recognized on the device, and on Apple’s servers when that fails, for example with no model for the language. Only the finished text goes to the Mac.</span></dd></div>
+            <div><dt><span class="ru">Когда</span><span class="en">When</span></dt><dd><span class="ru">Только когда вы нажали микрофон</span><span class="en">Only after you tap the microphone</span></dd></div>
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" id="stays" aria-labelledby="stays-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="stays-h"><span class="ru">Что остаётся у вас</span><span class="en">What stays with you</span></h2>
+      </div>
+      <ul class="pv-keep">
+        <li><h3><span class="ru">Ключи и сопряжения</span><span class="en">Keys and pairings</span></h3><p><span class="ru">Ключ устройства и список сопряжённых устройств хранятся на самом Mac и на самом телефоне. Список Mac с iPhone и iPad может попасть в резервную копию устройства, но ключ на другое устройство с ней не перейдёт. Чтобы забыть устройство, удалите его на Mac: «Настройки» › «Устройства».</span><span class="en">The device’s key and the list of paired devices are kept on the Mac and on the phone themselves. The list of Macs on an iPhone or iPad can be part of the device’s backup, but the key never moves to another device with it. To forget a device, remove it on the Mac in Settings › Devices.</span></p></li>
+        <li><h3><span class="ru">Журнал</span><span class="en">Log</span></h3><p><span class="ru">Sash для Mac ведёт журнал в <code>~/Library/Logs/Sash</code>. В нём есть имена и адреса устройств, имена переданных файлов, названия программ, заголовки окон и пункты меню, выбранные с телефона. Сам Sash его никуда не отправляет.</span><span class="en">Sash for Mac keeps a log in <code>~/Library/Logs/Sash</code>. It holds names and addresses of devices, names of transferred files, names of apps, titles of windows and menu items picked from the phone. Sash never sends it anywhere.</span></p></li>
+        <li><h3><span class="ru">Сообщения об ошибках</span><span class="en">Problem reports</span></h3><p><span class="ru">Sash не отправляет отчёты о сбоях. Если вы сами пишете в <a href="https://github.com/ilyabazhenov/sash/issues" target="_blank" rel="noopener">issues на GitHub</a>, помните, что там всё видно всем: просмотрите журнал, прежде чем его прикладывать.</span><span class="en">Sash sends no crash reports. If you write in the <a href="https://github.com/ilyabazhenov/sash/issues" target="_blank" rel="noopener">GitHub issues</a> yourself, remember that everyone can read them: look through the log before you attach it.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="scene" id="site" aria-labelledby="site-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="site-h"><span class="ru">Этот сайт</span><span class="en">This site</span></h2>
+        <p><span class="ru">Страницы usesash.app и файлы для скачивания лежат на GitHub, посещения считает Cloudflare Web Analytics, без cookie. Оба видят IP-адрес посетителя. Форм и входа на сайте нет.</span><span class="en">The pages of usesash.app and the downloads are hosted by GitHub; Cloudflare Web Analytics counts visits, without cookies. Both see a visitor’s IP address. The site has no forms and no sign‑in.</span></p>
+        <p><span class="ru">Если список изменится, изменится и эта страница вместе с датой вверху. Вопросы о приватности можно задать в <a href="https://github.com/ilyabazhenov/sash/issues" target="_blank" rel="noopener">issues на GitHub</a>.</span><span class="en">If the list changes, so does this page, along with the date at the top. Ask about privacy in the <a href="https://github.com/ilyabazhenov/sash/issues" target="_blank" rel="noopener">GitHub issues</a>.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-meta">
+    <p><span class="ru"><a href="/ru/">Sash</a> — удалённый доступ к Mac с Android. <a href="/ru/releases/">Что нового</a></span><span class="en"><a href="/">Sash</a> is remote access to your Mac from Android. <a href="/releases/">What’s new</a></span></p>
+  </div>
+  <div class="wordmark" aria-hidden="true">Sash</div>
+  <div class="foot-sill"></div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d34efb0e9bb47b089dd6f0ef24abeac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
