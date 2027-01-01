@@ -7,43 +7,31 @@
 @font-face { font-family: "Golos Text"; font-weight: 400 700; src: url(../../site/fonts/golos-text-400-700-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Golos Text"; font-weight: 400 700; src: url(../../site/fonts/golos-text-400-700-latin.woff2) format("woff2"); }
 html, body { margin: 0; }
-body {
-  width: 1200px; height: 630px; overflow: hidden; box-sizing: border-box;
-  padding: 72px 80px;
-  background: #15181D; color: #ECEEF2;
-  font-family: "Golos Text", sans-serif;
-  display: grid; grid-template-columns: 1fr 360px; gap: 56px; align-items: center;
-}
-.brand { display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 34px; letter-spacing: -.01em; }
-.brand svg { width: 56px; height: 56px; border-radius: 14px; }
-h1 { margin: 44px 0 0; font-weight: 700; font-size: 84px; line-height: 1.04; letter-spacing: -.035em; }
-.chip { display: inline-block; position: relative; line-height: .9; padding: .04em .14em .08em; margin: 0 -.04em; color: #15181D; background: #F5A30F; box-shadow: inset 0 .04em 0 #FFBE3D; border-radius: .14em; }
-.chip::before {
-  content: ""; position: absolute; left: .16em; top: -.16em; width: .5em; height: .1em;
-  background:
-    radial-gradient(circle closest-side, #FF5F57 92%, transparent) 0 0 / .1em .1em no-repeat,
-    radial-gradient(circle closest-side, #FEBC2E 92%, transparent) .17em 0 / .1em .1em no-repeat,
-    radial-gradient(circle closest-side, #28C840 92%, transparent) .34em 0 / .1em .1em no-repeat;
-}
-p { margin: 36px 0 0; font-size: 30px; line-height: 1.35; color: #9BA2AE; }
-.art svg { width: 360px; height: 360px; border-radius: 80px; box-shadow: 0 40px 60px -30px rgba(0, 0, 0, .7), 0 0 0 1px #2C313A; display: block; }
+body { width: 1200px; height: 630px; overflow: hidden; position: relative; color: #1b1c1e; font-family: "Golos Text", sans-serif; background: linear-gradient(#b9cadd, #d9dfe4 55%, #f1dfc4 88%); }
+.hill { position: absolute; inset: auto 0 0; width: 100%; height: 90px; }
+.brand { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 16px; font-weight: 600; font-size: 34px; }
+.brand svg { width: 56px; height: 56px; }
+h1 { position: absolute; left: 64px; top: 158px; margin: 0; font-weight: 600; font-size: 72px; line-height: 1.05; letter-spacing: -.03em; }
+p { position: absolute; left: 64px; top: 336px; margin: 0; font-size: 30px; line-height: 1.4; }
+.hs { overflow: visible; position: absolute; width: 400px; left: 600px; top: 132px; }
+.mb { position: absolute; left: 652px; top: 352px; width: 290px; }
+.mb div { border: 4px solid #0a0b0c; border-radius: 9px 9px 0 0; overflow: hidden; }
+.mb img { display: block; width: 100%; height: auto; }
+.mb i { display: block; height: 8px; margin: 0 -18px; border-radius: 2px 2px 12px 12px; background: linear-gradient(#f1f2f3, #7d8085); }
+.dev { position: absolute; left: 886px; top: 66px; width: 258px; padding: 7px; border-radius: 34px; background: linear-gradient(100deg, #8d8f93, #3a3c40 4%, #1a1b1e 9%, #1a1b1e 91%, #4a4c50 96%, #a6a8ac); box-shadow: 0 30px 50px -14px #1c12088c; }
+.dev img { display: block; width: 100%; height: auto; border-radius: 27px; }
+h1 .en { display: block; font-size: 58px; }
 html:not(.en) .en, html.en .ru { display: none; }
 </style>
-<script>if (location.hash === "#en") { document.documentElement.className = "en"; document.documentElement.lang = "en"; }</script>
 </head>
 <body>
-  <div>
-    <div class="brand">
-      <svg viewBox="0 0 100 100"><defs><linearGradient id="tile-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3339"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="tile-b-h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="83"><stop offset="0" stop-color="#FFC95A"/><stop offset="1" stop-color="#E88F14"/></linearGradient></defs><rect width="100" height="100" fill="url(#tile-b)"/><path d="M50 22.11L76.5 43.78V78.35H23.5V43.78Z" fill="none" stroke="url(#tile-b-h)" stroke-width="10.6" stroke-linejoin="round"/><circle cx="50" cy="58.76" r="9.68" fill="#FFC04A"/></svg>
-      Sash
-    </div>
-    <h1 class="ru"><span class="chip">Окна</span> вашего Mac на&nbsp;Android</h1>
-    <p class="ru">Удалённый доступ к Mac.<br>Бесплатно, без аккаунта.</p>
-    <h1 class="en">Your Mac’s <span class="chip">windows</span> on&nbsp;Android</h1>
-    <p class="en">Remote access to your Mac.<br>Free, no account.</p>
-  </div>
-  <div class="art">
-    <svg viewBox="0 0 100 100"><defs><linearGradient id="tile-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3339"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="tile-l-h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="83"><stop offset="0" stop-color="#FFC95A"/><stop offset="1" stop-color="#E88F14"/></linearGradient><radialGradient id="tile-l-s" cx=".28" cy=".1" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="tile-l-l" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FFE0A0"/><stop offset=".5" stop-color="#F3AA3C"/><stop offset="1" stop-color="#C4741A"/></radialGradient><radialGradient id="tile-l-g"><stop offset="0" stop-color="#F3AA3C" stop-opacity=".42"/><stop offset="1" stop-color="#F3AA3C" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#tile-l)"/><rect width="100" height="100" fill="url(#tile-l-s)"/><circle cx="50" cy="58.76" r="17.29" fill="url(#tile-l-g)"/><path d="M50 22.11L76.5 43.78V78.35H23.5V43.78Z" fill="none" stroke="url(#tile-l-h)" stroke-width="8.76" stroke-linejoin="round"/><circle cx="50" cy="58.76" r="6.22" fill="url(#tile-l-l)"/></svg>
-  </div>
+<svg class="hill" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24Q400 -6 800 14T1200 8V90H0Z" fill="#8fa3b5"/></svg>
+<svg class="hs" viewBox="0 0 520 590" aria-hidden="true"><defs><linearGradient id="am" x2="0" y2="1"><stop stop-color="#ffc24a"/><stop offset="1" stop-color="#e88f14"/></linearGradient><linearGradient id="rm" x2="0" y2="1"><stop stop-color="#ffe9b8"/><stop offset="1" stop-color="#fff6e2"/></linearGradient><radialGradient id="gw"><stop stop-color="#ffd066"/><stop offset="1" stop-color="#ffd066" stop-opacity="0"/></radialGradient></defs><path d="M20 570V232L260 26L500 232V570Z" fill="url(#rm)" stroke="url(#am)" stroke-width="34" stroke-linejoin="round"/><g class="glow"><circle cx="260" cy="160" r="230" fill="url(#gw)"/></g><path d="M260 60V150" stroke="#7d5a3a" stroke-width="4"/><path d="M232 150H288L312 196H208Z" fill="#e88f14"/><circle cx="260" cy="200" r="13" fill="#fff"/><path d="M44 496H476V514H452V553H434V514H86V553H68V514H44Z" fill="#7d5a3a"/></svg>
+<div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1d2024"/><path d="M50 22.1L76.5 43.8V78.3H23.5V43.8Z" fill="none" stroke="#f9b233" stroke-width="10.6" stroke-linejoin="round"/><circle cx="50" cy="58.8" r="9.7" fill="#ffc04a"/></svg>Sash</div>
+<h1><span class="ru">Mac дома.<br>Вы где угодно</span><span class="en">Your Mac stays home.<br>You don’t</span></h1>
+<p><span class="ru">Окна Mac на телефоне с Android.<br>Бесплатно и без аккаунта</span><span class="en">Your Mac’s windows<br>on your Android phone. Free</span></p>
+<div class="mb"><div><img class="ru" src="../../site/screens/ru/mac-ask.webp" alt=""><img class="en" src="../../site/screens/en/mac-ask.webp" alt=""></div><i></i></div>
+<div class="dev"><img class="ru" src="../../site/screens/ru/ph-ask.webp" alt=""><img class="en" src="../../site/screens/en/ph-ask.webp" alt=""></div>
+<script>if (location.hash === '#en') document.documentElement.className = 'en';</script>
 </body>
 </html>

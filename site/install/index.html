@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The English page is built from this one by tools/build-site.py, as the main page is: data-en holds each value
+     for the English page, and site/guides.css goes in place of the marker below. Links start at the site's
+     root: the page sits at /install/ and /ru/install/. -->
+<title data-en="Installing Sash: Android, Mac, updates and the signature">Установка Sash: Android, Mac, обновления и подпись</title>
+<meta name="description" content="Как поставить Sash на Mac и Android, сопрячь их, подключаться вне дома, обновлять приложение и проверить подпись APK." data-en="How to put Sash on your Mac and Android, pair them, connect away from home, keep the app up to date and check the APK’s signature.">
+<link rel="canonical" href="https://usesash.app/ru/install/" data-en="https://usesash.app/install/">
+<link rel="alternate" hreflang="ru" href="https://usesash.app/ru/install/">
+<link rel="alternate" hreflang="en" href="https://usesash.app/install/">
+<link rel="alternate" hreflang="x-default" href="https://usesash.app/install/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#15181D">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sash">
+<meta property="og:url" content="https://usesash.app/ru/install/" data-en="https://usesash.app/install/">
+<meta property="og:title" content="Установка Sash" data-en="Installing Sash">
+<meta property="og:description" content="Mac, телефон, сопряжение, доступ вне дома, обновления и подпись." data-en="The Mac, the phone, pairing, access away from home, updates and the signature.">
+<meta property="og:image" content="https://usesash.app/og.png" data-en="https://usesash.app/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sash: окна вашего Mac на Android" data-en="Sash: your Mac’s windows on Android">
+<meta property="og:locale" content="ru_RU" data-en="en_US">
+<meta property="og:locale:alternate" content="en_US" data-en="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/golos-text-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin data-only="ru">
+<link rel="preload" href="/fonts/golos-text-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-mono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- styles of guides.css -->
+<style>
+/* This page's own parts, on top of guides.css. */
+.top .wrap > span { display: contents; }
+.in-hero { display: grid; gap: 22px; align-content: start; padding-block: clamp(40px, 8vh, 96px); }
+.in-hero h1 { font-size: clamp(2.3rem, .6rem + 4.6vw, 4.75rem); }
+.in-hero .lede { max-width: 40em; }
+.limits b span { color: var(--ink); }
+.in-note { max-width: 46em; margin-top: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="ru"><a class="brand" href="/ru/" aria-label="Sash: на главную">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="brand-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3339"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="brand-tile-h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="83"><stop offset="0" stop-color="#FFC95A"/><stop offset="1" stop-color="#E88F14"/></linearGradient></defs><rect width="100" height="100" fill="url(#brand-tile)"/><path d="M50 22.11L76.5 43.78V78.35H23.5V43.78Z" fill="none" stroke="url(#brand-tile-h)" stroke-width="10.6" stroke-linejoin="round"/><circle cx="50" cy="58.76" r="9.68" fill="#FFC04A"/></svg>
+      Sash
+    </a></span><span class="en"><a class="brand" href="/" aria-label="Sash home">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="brand-tile-en" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F3339"/><stop offset="1" stop-color="#101114"/></linearGradient><linearGradient id="brand-tile-en-h" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="83"><stop offset="0" stop-color="#FFC95A"/><stop offset="1" stop-color="#E88F14"/></linearGradient></defs><rect width="100" height="100" fill="url(#brand-tile-en)"/><path d="M50 22.11L76.5 43.78V78.35H23.5V43.78Z" fill="none" stroke="url(#brand-tile-en-h)" stroke-width="10.6" stroke-linejoin="round"/><circle cx="50" cy="58.76" r="9.68" fill="#FFC04A"/></svg>
+      Sash
+    </a></span>
+    <nav class="sections" aria-label="Sections / Разделы">
+      <a href="#steps"><span class="ru">По шагам</span><span class="en">Steps</span></a>
+      <a href="#apk"><span class="ru">Файл APK</span><span class="en">The APK</span></a>
+      <a href="#limits"><span class="ru">Чего нет</span><span class="en">What’s missing</span></a>
+    </nav>
+    <div class="top-end">
+      <div class="seg lang-seg" role="group" aria-label="Language / Язык">
+        <button type="button" id="lang-ru" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <span class="ru"><a class="btn primary" href="/ru/#start">Скачать</a></span><span class="en"><a class="btn primary" href="/#start">Download</a></span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="wrap in-hero rail-b" aria-labelledby="h1">
+    <p class="eyebrow"><span class="ru">Установка</span><span class="en">Installing</span></p>
+    <h1 id="h1"><span class="ru">Как поставить Sash</span><span class="en">How to install Sash</span></h1>
+    <p class="lede"><span class="ru">Первый раз сопрягаетесь дома, дальше подключение происходит само. На всё уходит минут пять.</span><span class="en">Pair once at home; after that it connects by itself. It takes about five minutes.</span></p>
+    <div class="ctas"><span class="ru"><a class="btn primary" href="/ru/#get">Скачать Sash</a></span><span class="en"><a class="btn primary" href="/#get">Get Sash</a></span></div>
+  </section>
+
+  <section class="scene" id="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="head"><h2 id="steps-h"><span class="ru">Четыре шага</span><span class="en">Four steps</span></h2></div>
+      <ol class="steps4">
+        <li><span class="nn">1</span><b>Mac</b><p><span class="ru"><a href="/ru/#start">Скачайте Sash для Mac</a>, перетащите Sash в «Программы», откройте и выдайте разрешения Screen Recording и Accessibility. Sash для Mac будит дисплей, когда подключается телефон.</span><span class="en"><a href="/#start">Download Sash for Mac</a>, drag Sash to Applications, open it and grant Screen Recording and Accessibility. Sash for Mac wakes the display when your phone connects.</span></p></li>
+        <li><span class="nn">2</span><b><span class="ru">Телефон</span><span class="en">Phone</span></b><p><span class="ru">Установите APK, подключитесь к той же Wi‑Fi сети и откройте Sash.</span><span class="en">Install the APK, join the same Wi‑Fi network and open Sash.</span></p></li>
+        <li><span class="nn">3</span><b><span class="ru">Сопряжение</span><span class="en">Pairing</span></b><p><span class="ru">Коснитесь своего Mac. Он покажет QR-код и 12 цифр: отсканируйте код или введите цифры.</span><span class="en">Tap your Mac. It shows a QR code and 12 digits: scan the code or type the digits.</span></p></li>
+        <li class="opt"><span class="nn">4</span><b><span class="ru">Вне дома</span><span class="en">Away from home</span><em><span class="ru">по желанию</span><span class="en">optional</span></em></b><p><span class="ru">Включите в Sash на Mac «Удалённый доступ» и «Подключаться через relay Sash», затем один раз откройте Mac с телефона дома. VPN не нужен.</span><span class="en">In Sash on the Mac, turn on Remote Access and “Connect through Sash relays”, then open the Mac from the phone once at home. No VPN needed.</span></p></li>
+      </ol>
+      <p class="in-note"><span class="ru">Файлы и текст с Mac на macOS 15.4 и новее: пока вы у Mac, поставьте для Sash «Разрешить» в разделе «Вставка из других приложений», настройки Sash открывают нужное место. Звук Mac на телефоне: включите «Устройства слышат этот Mac».</span><span class="en">Files and text from the Mac on macOS 15.4 or later: while you’re at the Mac, set Sash to Allow under Paste from Other Apps; Sash’s settings open the right place. The Mac’s sound on your phone: turn on “Devices can hear this Mac”.</span></p>
+    </div>
+  </section>
+
+  <section class="scene" id="apk" aria-labelledby="apk-h">
+    <div class="wrap">
+      <div class="head"><h2 id="apk-h"><span class="ru">Файл APK: установка, обновления и подпись</span><span class="en">The APK: installing, updates and the signature</span></h2></div>
+      <div class="notes3">
+        <div><b><span class="ru">Установка</span><span class="en">Installing</span></b><p><span class="ru">Откройте скачанный APK. Android попросит разрешить установку для браузера или файлового менеджера: включите «Разрешить из этого источника». Если Play Protect предупредит о незнакомом приложении, нажмите «Подробнее», затем «Всё равно установить».</span><span class="en">Open the downloaded APK. Android asks to allow installs from your browser or file manager: turn on “Allow from this source”. If Play Protect warns about an unknown app, tap “More details”, then “Install anyway”.</span></p></div>
+        <div><b><span class="ru">Обновления</span><span class="en">Updates</span></b><p><span class="ru">Obtainium сам следит за релизами на GitHub и ставит новые версии поверх старых.</span><span class="en">Obtainium watches the GitHub releases and installs new versions over the old one.</span></p><p><a class="tap-link" href="https://obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/ilyabazhenov/sash" target="_blank" rel="noopener"><span class="ru">Добавить в Obtainium ↗</span><span class="en">Add to Obtainium ↗</span></a></p></div>
+        <div><b><span class="ru">Подпись</span><span class="en">Signature</span></b><p><span class="ru">Все релизы подписаны одним ключом. SHA-256 сертификата, как его показывает <span style="white-space: nowrap">apksigner verify --print-certs</span>:</span><span class="en">Every release is signed with the same key. The certificate’s SHA-256, as <span style="white-space: nowrap">apksigner verify --print-certs</span> prints it:</span></p><div class="hash"><code id="cert">b7b9a42f2e257922d6cecd9e04078d63e453729a5b280275dc55f82db4ea072e</code><button type="button" class="ghost-btn" id="copy-cert"><span class="ru">Копировать</span><span class="en">Copy</span></button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene" id="limits" aria-labelledby="limits-h">
+    <div class="wrap">
+      <div class="head"><h2 id="limits-h"><span class="ru">Две вещи Mac разрешает только iPhone и iPad</span><span class="en">Two things the Mac allows only for iPhone and iPad</span></h2>
+        <p><span class="ru">Это ограничения Mac, обойти их со стороны Android нельзя.</span><span class="en">These are limits on the Mac’s side; Android can’t work around them.</span></p></div>
+      <ul class="limits">
+        <li><span class="x">×</span><b><span class="ru">Сопряжение по USB-кабелю</span><span class="en">Pairing over a USB cable</span></b><span><span class="ru">Mac распознаёт только кабельный интерфейс iPhone и iPad. Сопрягайтесь по Wi‑Fi.</span><span class="en">The Mac only recognizes the iPhone and iPad cable interface. Pair over Wi‑Fi instead.</span></span></li>
+        <li><span class="x">×</span><b>Direct Wireless (AWDL)</b><span><span class="ru">Без общего роутера связи нет: нужна одна Wi‑Fi сеть или VPN.</span><span class="en">There is no router‑free link: you need a shared Wi‑Fi network or a VPN.</span></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-meta">
+    <p><span class="ru"><a href="/ru/">Sash</a> — удалённый доступ к Mac с Android. <a href="/ru/releases/">Что нового</a></span><span class="en"><a href="/">Sash</a> is remote access to your Mac from Android. <a href="/releases/">What’s new</a></span></p>
+  </div>
+  <div class="wordmark" aria-hidden="true">Sash</div>
+  <div class="foot-sill"></div>
+</footer>
+<script>
+document.getElementById('copy-cert').addEventListener('click', function () {
+  var b = this, was = b.innerHTML, en = document.documentElement.getAttribute('data-lang') === 'en';
+  function done(ok) { b.textContent = ok ? (en ? 'Copied' : 'Скопировано') : (en ? 'Didn’t work' : 'Не вышло'); setTimeout(function () { b.innerHTML = was; }, 1600); }
+  if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById('cert').textContent).then(function () { done(true); }, function () { done(false); });
+  else done(false);
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3d34efb0e9bb47b089dd6f0ef24abeac"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

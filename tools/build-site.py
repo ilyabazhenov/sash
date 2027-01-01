@@ -7,8 +7,8 @@ want one language per URL, so this writes the English page to / and the Russian
 one to /ru/, each with only its own text, its own head (the data-en values of
 site/index.html), hreflang links between them, a link as the language switch and
 the app's structured data. Each page about one use of Sash (GUIDES) is built the
-same way from its own source, with the main page's styles put in place of its
-"<!-- styles of index.html -->". Then /get/, where the page's QR code points: it starts
+same way from its own source, with site/guides.css put in place of its
+"<!-- styles of guides.css -->". Then /get/, where the page's QR code points: it starts
 the latest APK's download on the phone. And a 404 page, robots.txt and sitemap.xml.
 
 Usage: build-site.py site _site   (after stamp-release.py, so the version is current)
@@ -26,6 +26,7 @@ ORIGIN = "https://usesash.app"
 PAGES = {"en": "/", "ru": "/ru/"}
 # The other pages, about one use of Sash or its privacy: each source in site/ and where its two languages go
 GUIDES = {
+    "install/index.html": {"en": "/install/", "ru": "/ru/install/"},
     "claude-code/index.html": {"en": "/claude-code/", "ru": "/ru/claude-code/"},
     "privacy/index.html": {"en": "/privacy/", "ru": "/ru/privacy/"},   # the apps link here: keep the address
 }
@@ -101,8 +102,8 @@ VERSION = re.search(r'data-release="version">([^<]*)<', source).group(1)
 APK = re.search(r'<a\b[^>]*\bdata-release="href"[^>]*\bhref="([^"]*)"', source).group(1)
 
 
-# The main page's styles, for the guides, which sit at other depths and so take the fonts from the root
-MAIN_STYLE = re.search(r"<style>.*?</style>", source, re.S).group().replace("url(fonts/", "url(/fonts/")
+# The guides' shared styles. They sit at other depths than the main page and so take the fonts from the root
+GUIDE_STYLE = "<style>\n" + (src / "guides.css").read_text(encoding="utf-8").replace("url(fonts/", "url(/fonts/") + "</style>"
 MAC = (re.search(r'<a\b[^>]*\bdata-release="mac-href"[^>]*\bhref="([^"]*)"', source) or [None, None])[1]
 MAC_ABOUT = {
     "en": "The Mac side of Sash. It streams the Mac’s windows to Sash on Android.",
@@ -233,9 +234,9 @@ def build(lang, name="index.html", pages=PAGES):
     guide = name != "index.html"
     page = (src / name).read_text(encoding="utf-8") if guide else source
     if guide:
-        if "<!-- styles of index.html -->" not in page:
-            sys.exit(f"{name}: no <!-- styles of index.html --> marker")
-        page = page.replace("<!-- styles of index.html -->", MAIN_STYLE, 1)
+        if "<!-- styles of guides.css -->" not in page:
+            sys.exit(f"{name}: no <!-- styles of guides.css --> marker")
+        page = page.replace("<!-- styles of guides.css -->", GUIDE_STYLE, 1)
     page = strip_lang(page, other)
     page = head_for(page, lang)
     page = switch_for(page, lang, pages)
@@ -364,9 +365,9 @@ def urls_of(pages, day):
     return "".join(f"\n  <url>\n    <loc>{ORIGIN}{p}</loc>\n    <lastmod>{day}</lastmod>{alternates}\n  </url>" for p in pages.values())
 
 
-# The main page counts the whole site folder, a guide its own source and the main page's styles
+# The main page counts the whole site folder, a guide its own source and the guides' styles
 urls = urls_of(PAGES, lastmod(src)) + "".join(
-    urls_of(pages, lastmod(src / name, src / "index.html")) for name, pages in GUIDES.items())
+    urls_of(pages, lastmod(src / name, src / "guides.css")) for name, pages in GUIDES.items())
 (out / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'

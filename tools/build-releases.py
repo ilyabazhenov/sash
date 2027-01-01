@@ -11,8 +11,8 @@ The releases on GitHub are in English. The Russian page takes each release's not
 releases/ru/<version>.md (the same part, translated); a release without one shows the
 English notes, marked as such.
 
-The page takes its fonts and colours from site/index.html (everything in its <style>
-before "* { box-sizing"), so it changes with the main page.
+The page takes its fonts and colours from site/guides.css (everything before
+"* { box-sizing"), so it changes with the guides.
 
 Usage: build-releases.py releases.json site _site [releases]   (after build-site.py, which writes _site;
 releases is the folder of translated notes, releases/<lang>/<version>.md)
@@ -144,11 +144,11 @@ def asset(release, suffix):
 
 
 def tokens(site):
-    """The main page's fonts and colours: its <style> up to the first rule for elements."""
-    source = (site / "index.html").read_text(encoding="utf-8")
-    style = re.search(r"<style>\n?(.*?)\* \{ box-sizing", source, re.S)
+    """The guides' fonts and colours: guides.css up to the first rule for elements."""
+    source = (site / "guides.css").read_text(encoding="utf-8")
+    style = re.search(r"\A(.*?)\* \{ box-sizing", source, re.S)
     if not style:
-        sys.exit("no tokens in site/index.html's <style>")
+        sys.exit("no tokens in site/guides.css")
     return style.group(1)
 
 
